@@ -1,11 +1,11 @@
 def codigo(codigo):
-    if len(codigo.stripp().upper()) >0 :
+    if len(codigo.strip().upper()) >0 :
         return True
     else:
         return False
 
 def titulo(titulo):
-    if len(titulo.stripp().upper()) >0:
+    if len(titulo.strip().upper()) >0:
         return True
     else:
         return False
@@ -52,15 +52,15 @@ def es_nacional(es_nacional):
         return False
 
 def buscar_codigo(codigo,diccionario):
-    codigo_norm=codigo.uper().stripp()
+    codigo_norm=codigo.upper().strip()
     for clave in diccionario:
         clave.upper() == codigo_norm
         return True
     return False
 
-def buscar_codigo_real(codigo, diccionario):
-    codigo_norm = codigo.uper().stripp()
-    for clave in diccionario:
+def buscar_codigo_real(codigo, albumes):
+    codigo_norm = codigo.upper().strip()
+    for clave in albumes:
         clave.upper() == codigo_norm
         return clave
     return None
@@ -95,15 +95,17 @@ def mostar_menu():
 def leer_opcion():
     try:
         while True:
-            opcion=int(input("Ingrese una opcion"))
+            opcion=int(input("Ingrese una opcion: "))
             if 1<= opcion <= 6:
-                print("Se debe ingresar una opcion valida")
+                return opcion
+            print("Se debe ingresar una opcion valida")
+            break
     except ValueError:
         print("Se debe ingresar una opcion valida.")
 
 
 
-def main ():
+def main():
     albumes = {
         "AL001" : ["tierra y mar", "los porteños", "rock", 2018, "sonidoSur", True],
         "AL002" : ["noche eterna ","dark room ","metal ", 2020, "nightlabel", False],
@@ -120,13 +122,13 @@ def main ():
         "AL005" : [13990, 2],
         "AL006" : [8990, 7]
     }
-    opt = 0
-    while opt !=6:
+    opcion = 0
+    while opcion !=6:
         mostar_menu()
-        opt=leer_opcion
-        if opt == 1:
+        opcion=leer_opcion()
+        if opcion == 1:
             copias=input("Ingrese genero a consultar: ")
-        elif opt== 2:
+        elif opcion== 2:
             try:
                 while True:
                     precio_min=float(input("Ingrese precio minimo: "))
@@ -137,7 +139,7 @@ def main ():
                         break
             except ValueError:
                 print("Debe ingresar valores enteros")
-        elif opt == 3:
+        elif opcion == 3:
             while True:
                 codigo=input("Ingrese el codigo del album: ")
                 precio=int(input("Ingrese el nuevo precio que desea actualizar: "))
@@ -147,7 +149,7 @@ def main ():
                 #else:                                                     No supe como hacer la funcion de actualizar :)
                     #print("El precio nuevo debe ser valido")
                     #break
-        elif opt == 4:
+        elif opcion == 4:
                 codigo=int(input("Inrese el codigo del album: "))
                 titulo=input("Ingrese el titulo de la cancion: ")
                 artista=input("Ingrese el nombre del artista: ")
@@ -177,15 +179,12 @@ def main ():
                 if not copias(copias):
                     print("Se debe ingresar cantidad de copias validas")
                 
-        elif opt == 5:
+        elif opcion == 5:
                 codigo=input("Ingrese el codigo que desea eliminar: ")
                 if eliminar_album(codigo,albumes,catalogo):
                     print("Album eliminado correctamente.")
                 else:
                     print("El album no se ha encontrado.")
-        elif opt == 6:
+        elif opcion == 6:
                 print("Programa finalizado")
-
-
-if __name__ == "_main_":
-    main()
+main() 
